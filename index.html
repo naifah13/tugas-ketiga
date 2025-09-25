@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kalkulator Sederhana</title>
+</head>
+<body bgcolor="f8e7ed">
+    <table align="center" width="400" cellpadding="10">
+  <th bgcolor="ffffeo" cellpadding="10"><h1>Kalkulator Sederhana</h1></th>
+  <tr>
+  <td align="center" bgcolor="pink"><label><font size="4">Input Bilangan 1</font></label>
+  <input type="number" id="bil1"><br><br>
+  
+  <label><font size="4">Input Bilangan 2</font></label>
+  <input type="number" id="bil2"><br><br>
+  
+  <button onclick="hitung('+')"> + </button>
+  <button onclick="hitung('-')"> - </button>
+  <button onclick="hitung('*')"> x </button>
+  <button onclick="hitung('/')"> / </button>
+  <br><br>
+  
+  <label><font size="4">Hasil</label></font>
+  <input type="text" id="hasil" readonly>
+
+  <script>
+    function hitung(operasi) {
+      let bil1 = parseFloat(document.getElementById("bil1").value);
+      let bil2 = parseFloat(document.getElementById("bil2").value);
+      let hasil = 0;
+
+      if (isNaN(bil1) || isNaN(bil2)) {
+        alert("Harap isi kedua input bilangan!");
+        return;
+      }
+
+      switch (operasi) {
+        case '+':
+          hasil = bil1 + bil2;
+          break;
+        case '-':
+          hasil = bil1 - bil2;
+          break;
+        case '*':
+          hasil = bil1 * bil2;
+          break;
+        case '/':
+          hasil = bil2 !== 0 ? bil1 / bil2 : "Error (bagi 0)";
+          break;
+      }
+
+      document.getElementById("hasil").value = hasil;
+    } 
+  </script>
+  </td></tr>
+  </table>
+</body>
+</html>
